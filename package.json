@@ -1,0 +1,12 @@
+{
+  "name": "dutoffer-development-checks",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node tools/check-public-source.cjs && node tests/regression.cjs",
+    "check:source": "node tools/check-public-source.cjs"
+  },
+  "devDependencies": { "typescript": "4.9.5" }
+}

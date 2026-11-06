@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "",
+  "lastSuccessAt": "",
+  "window": {
+    "start": "",
+    "end": ""
+  },
+  "source": {
+    "url": "https://job.dlut.edu.cn/",
+    "label": "大连理工大学就业信息网"
+  },
+  "sync": {
+    "status": "uninitialized",
+    "fetchedCount": 0,
+    "detailFailures": 0,
+    "detailSkipped": 0
+  },
+  "events": []
+}

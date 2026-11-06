@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "DUToffer 宣讲日历"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "DUToffer 宣讲日历"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "DUToffer"
+    },
+    {
+      "name": "widget_display_name",
+      "value": "DUToffer 宣讲日历"
+    },
+    {
+      "name": "widget_desc",
+      "value": "今日宣讲会场次与最近一场提醒"
+    },
+    {
+      "name": "calendar_permission_reason",
+      "value": "在你主动添加活动时，核对应用创建的日程标识，避免重复写入，并添加活动与提醒"
+    }
+  ]
+}
