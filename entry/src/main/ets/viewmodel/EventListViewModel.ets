@@ -111,7 +111,7 @@ export class EventListViewModel {
     this.initializing = true;
     try {
       // 先用本地数据秒开首屏：上次缓存优先，首次安装回退到包内置快照，不等网络
-      const quick = this.repo.loadCachedPayload() ?? await this.repo.loadBundledPayload();
+      const quick: EventsPayload | null = await this.repo.loadCachedPayloadAsync() ?? await this.repo.loadBundledPayload();
       if (quick) {
         this.applyPayload(quick, true);
       }
