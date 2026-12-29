@@ -61,9 +61,18 @@ export class EventRepository {
     return this.prefs;
   }
 
-  /** 供卡片等场景直接读缓存数据（不触发网络） */
+  /** 卡片初始回调需要同步读取缓存。 */
   loadCachedPayload(): EventsPayload | null {
-    return this.readCache();
+    return this.readCacheSync();
+  }
+
+  async loadCachedPayloadAsync(): Promise<EventsPayload | null> {
+    try {
+      const text: string = await fs.readText(this.cachePath);
+      return parseEventsPayload(text);
+    } catch (e) {
+      return null;
+    }
   }
 
   /** 卡片初始回调要求同步返回，首次安装无缓存时使用包内快照。 */
@@ -87,7 +96,7 @@ export class EventRepository {
     }
   }
 
-  private readCache(): EventsPayload | null {
+  private readCacheSync(): EventsPayload | null {
     try {
       if (!fs.accessSync(this.cachePath)) {
         return null;
@@ -186,7 +195,7 @@ export class EventRepository {
   }
 
   private async doLoadEvents(collection: CollectionAttempt): Promise<LoadResult> {
-    const previous = this.readCache() ?? await this.loadBundledPayload();
+    const previous: EventsPayload | null = await this.loadCachedPayloadAsync() ?? await this.loadBundledPayload();
     const favoriteIds = await this.loadFavorites();
     try {
       if (!collection.active) {

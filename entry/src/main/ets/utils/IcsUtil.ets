@@ -105,10 +105,13 @@ export async function exportIcsToUserFile(
     if (!uris || uris.length === 0) {
       return false;
     }
-    const file = fs.openSync(uris[0],
+    const file: fs.File = await fs.open(uris[0],
       fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
-    fs.writeSync(file.fd, icsContent);
-    fs.closeSync(file);
+    try {
+      await fs.write(file.fd, icsContent);
+    } finally {
+      await fs.close(file);
+    }
     return true;
   } catch (e) {
     return false;
